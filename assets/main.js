@@ -85,3 +85,477 @@ document.querySelectorAll('[data-image]').forEach(el => {
     image.src = new URL(imagePath, document.baseURI).href;
 
 });
+
+// ============================
+// CUTE WALKING PUPPY
+// ============================
+
+(() => {
+
+    // Show the puppy only on the homepage
+    const page = window.location.pathname.split('/').pop();
+
+    if (page !== '' && page !== 'index.html') {
+        return;
+    }
+
+    const puppy = document.createElement('div');
+
+    puppy.id = 'portfolio-puppy';
+
+    puppy.innerHTML = `
+        <button id="puppy-button"
+                type="button"
+                aria-label="Say hello to the puppy">
+
+            <svg viewBox="0 0 110 90">
+
+                <g class="puppy-body"
+                   stroke="#875c3c"
+                   stroke-width="1.5"
+                   stroke-linecap="round">
+
+                    <!-- Tail -->
+
+                    <path class="puppy-tail"
+                          d="M27 46 Q7 45 13 25"
+                          fill="none"
+                          stroke="#c68b53"
+                          stroke-width="9"/>
+
+                    <!-- Back legs -->
+
+                    <path class="puppy-leg alternate"
+                          d="M42 60 v17 M74 58 v18"
+                          stroke="#b47b49"
+                          stroke-width="10"/>
+
+                    <!-- Body -->
+
+                    <ellipse cx="48"
+                             cy="51"
+                             rx="29"
+                             ry="19"
+                             fill="#dca66d"/>
+
+                    <!-- Front legs -->
+
+                    <path class="puppy-leg"
+                          d="M30 61 v17 M63 61 v17"
+                          stroke="#dca66d"
+                          stroke-width="11"/>
+
+                    <!-- Head -->
+
+                    <circle cx="77"
+                            cy="31"
+                            r="23"
+                            fill="#e0ac75"/>
+
+                    <!-- Floppy ear -->
+
+                    <path d="M63 13 Q44 7 49 36
+                             Q54 50 64 31 Z"
+                          fill="#aa7044"/>
+
+                    <!-- Muzzle -->
+
+                    <ellipse cx="93"
+                             cy="40"
+                             rx="14"
+                             ry="10"
+                             fill="#f7dfbd"/>
+
+                    <!-- Nose -->
+
+                    <circle cx="101"
+                            cy="35"
+                            r="4"
+                            fill="#382b24"
+                            stroke="none"/>
+
+                    <!-- Eye -->
+
+                    <circle cx="81"
+                            cy="26"
+                            r="3.4"
+                            fill="#382b24"
+                            stroke="none"/>
+
+                    <circle cx="82"
+                            cy="25"
+                            r="1"
+                            fill="white"
+                            stroke="none"/>
+
+                    <!-- Blush -->
+
+                    <ellipse cx="75"
+                             cy="38"
+                             rx="5"
+                             ry="3"
+                             fill="#e8a19a"
+                             stroke="none"/>
+
+                    <!-- Smile -->
+
+                    <path d="M92 44 q5 5 9 0"
+                          fill="none"/>
+
+                    <!-- Navy blue collar -->
+
+                    <path d="M65 51 l21 3"
+                          stroke="#243c50"
+                          stroke-width="6"/>
+
+                    <!-- Golden collar tag -->
+
+                    <circle cx="76"
+                            cy="57"
+                            r="4"
+                            fill="#eac568"/>
+
+                </g>
+
+            </svg>
+
+        </button>
+    `;
+
+    document.body.appendChild(puppy);
+
+
+    // Create speech bubble
+
+    const message = document.createElement('div');
+
+    message.id = 'puppy-message';
+    message.hidden = true;
+
+    message.setAttribute('role', 'status');
+
+    document.body.appendChild(message);
+
+
+    // Cute messages
+
+    const puppyMessages = [
+
+        "Woof! Welcome to my human's portfolio! 🐾",
+
+        "I'm pawsitive you'll love these projects!",
+
+        "My human turns data into insights. I turn treats into happiness!",
+
+        "Have you explored the Power BI dashboards yet?",
+
+        "Currently analysing the probability of getting treats.",
+
+        "Hire my human. I need more biscuits! 🐶",
+
+        "Thanks for visiting! Sending virtual puppy hugs."
+
+    ];
+
+    let messageIndex = 0;
+    let messageTimer;
+
+
+    // Show message when puppy is clicked
+
+    document.getElementById('puppy-button')
+        .addEventListener('click', () => {
+
+            message.textContent =
+                puppyMessages[
+                    messageIndex % puppyMessages.length
+                ];
+
+            messageIndex++;
+
+            message.hidden = false;
+
+            clearTimeout(messageTimer);
+
+            messageTimer = setTimeout(() => {
+                message.hidden = true;
+            }, 5000);
+
+        });
+
+
+    // Create hide/show button
+
+    const toggle = document.createElement('button');
+
+    toggle.id = 'puppy-toggle';
+    toggle.type = 'button';
+    toggle.textContent = '🐾 Hide puppy';
+
+    toggle.setAttribute('aria-pressed', 'false');
+
+    document.body.appendChild(toggle);
+
+    let puppyVisible = true;
+
+    toggle.addEventListener('click', () => {
+
+        puppyVisible = !puppyVisible;
+
+        puppy.style.display =
+            puppyVisible ? '' : 'none';
+
+        message.hidden = true;
+
+        toggle.textContent = puppyVisible
+            ? '🐾 Hide puppy'
+            : '🐾 Show puppy';
+
+        toggle.setAttribute(
+            'aria-pressed',
+            String(!puppyVisible)
+        );
+
+    });
+
+})();
+
+// ============================
+// PUPPY CURSOR FOLLOWING
+// ============================
+
+(() => {
+
+    const puppy = document.getElementById(
+        'portfolio-puppy'
+    );
+
+    const message = document.getElementById(
+        'puppy-message'
+    );
+
+    if (!puppy) return;
+
+
+    // Puppy settings
+
+    const SPEED = 6;
+    const FOLLOW_DISTANCE = 35;
+    const PAW_INTERVAL = 200;
+
+    const reducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    );
+
+
+    // Initial position
+
+    let x = 30;
+    let y = Math.max(0, window.innerHeight - 110);
+
+    let targetX = x;
+    let targetY = y;
+
+    let direction = 1;
+    let lastPawTime = 0;
+    let lastFrameTime = 0;
+
+
+    // Track cursor position
+
+    function updateTarget(event) {
+
+        targetX = event.clientX - 50;
+        targetY = event.clientY + FOLLOW_DISTANCE;
+
+    }
+
+    document.addEventListener(
+        'pointermove',
+        updateTarget
+    );
+
+    document.addEventListener(
+        'pointerdown',
+        updateTarget
+    );
+
+
+    // Keep puppy inside the screen
+
+    function clampPosition() {
+
+        const width = puppy.offsetWidth || 100;
+        const height = puppy.offsetHeight || 85;
+
+        targetX = Math.max(
+            0,
+            Math.min(
+                window.innerWidth - width,
+                targetX
+            )
+        );
+
+        targetY = Math.max(
+            0,
+            Math.min(
+                window.innerHeight - height,
+                targetY
+            )
+        );
+
+        x = Math.max(
+            0,
+            Math.min(window.innerWidth - width, x)
+        );
+
+        y = Math.max(
+            0,
+            Math.min(window.innerHeight - height, y)
+        );
+
+    }
+
+
+    // Create cute paw prints
+
+    function createPawprint() {
+
+        const paw = document.createElement('span');
+
+        paw.className = 'puppy-pawprint';
+
+        paw.textContent = '🐾';
+
+        paw.setAttribute('aria-hidden', 'true');
+
+        paw.style.left = (x + 35) + 'px';
+        paw.style.top = (y + 65) + 'px';
+
+        document.body.appendChild(paw);
+
+        setTimeout(() => {
+            paw.remove();
+        }, 2000);
+
+    }
+
+
+    // Smooth movement
+
+    function animatePuppy(time) {
+
+        const delta = lastFrameTime
+            ? Math.min((time - lastFrameTime) / 16.67, 2)
+            : 1;
+
+        lastFrameTime = time;
+
+        if (
+            puppy.style.display === 'none' ||
+            reducedMotion.matches
+        ) {
+
+            puppy.classList.remove('running');
+
+            requestAnimationFrame(animatePuppy);
+
+            return;
+
+        }
+
+        clampPosition();
+
+        const dx = targetX - x;
+        const dy = targetY - y;
+
+        const distance = Math.hypot(dx, dy);
+
+
+        if (distance > 6) {
+
+            const movement = Math.min(
+                SPEED * delta,
+                distance * 0.1 * delta,
+                distance
+            );
+
+            x += (dx / distance) * movement;
+            y += (dy / distance) * movement;
+
+
+            // Change facing direction
+
+            if (Math.abs(dx) > 3) {
+
+                direction = dx > 0 ? 1 : -1;
+
+            }
+
+            puppy.classList.add('running');
+
+
+            // Leave paw prints while running
+
+            if (time - lastPawTime > PAW_INTERVAL) {
+
+                createPawprint();
+
+                lastPawTime = time;
+
+            }
+
+        } else {
+
+            puppy.classList.remove('running');
+
+        }
+
+
+        // Update puppy position
+
+        puppy.style.transform =
+            `translate3d(${x}px, ${y}px, 0)
+             scaleX(${direction})`;
+
+
+        // Speech bubble follows puppy
+
+        if (message && !message.hidden) {
+
+            const bubbleWidth = message.offsetWidth;
+
+            message.style.left = Math.max(
+                8,
+                Math.min(
+                    window.innerWidth - bubbleWidth - 8,
+                    x + 50 - bubbleWidth / 2
+                )
+            ) + 'px';
+
+            message.style.top = Math.max(
+                8,
+                y - message.offsetHeight - 10
+            ) + 'px';
+
+        }
+
+        requestAnimationFrame(animatePuppy);
+
+    }
+
+
+    // Initial position
+
+    puppy.style.transform =
+        `translate3d(${x}px, ${y}px, 0)`;
+
+
+    window.addEventListener(
+        'resize',
+        clampPosition
+    );
+
+    requestAnimationFrame(animatePuppy);
+
+})();

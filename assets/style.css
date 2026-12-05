@@ -340,3 +340,287 @@
     font-weight: 500;
     margin-top: 10px;
 }
+
+/* =========================
+   CUTE PORTFOLIO PUPPY
+========================= */
+
+#portfolio-puppy {
+    position: fixed;
+    bottom: 8px;
+    left: 0;
+    width: 100px;
+    height: 90px;
+    z-index: 900;
+    animation: puppyWalk 24s linear infinite;
+}
+
+#puppy-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#puppy-button svg {
+    width: 100px;
+    height: 85px;
+    overflow: visible;
+}
+
+#portfolio-puppy:hover,
+#portfolio-puppy:focus-within {
+    animation-play-state: paused;
+}
+
+.puppy-tail {
+    transform-origin: 25px 46px;
+    animation: puppyWag 0.3s ease-in-out infinite alternate;
+}
+
+.puppy-leg {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: puppyStep 0.4s ease-in-out infinite alternate;
+}
+
+.puppy-leg.alternate {
+    animation-direction: alternate-reverse;
+}
+
+.puppy-body {
+    animation: puppyBounce 0.4s ease-in-out infinite alternate;
+}
+
+/* Walking movement */
+
+@keyframes puppyWalk {
+    0% {
+        left: 0;
+        transform: scaleX(1);
+    }
+
+    48% {
+        left: calc(100% - 110px);
+        transform: scaleX(1);
+    }
+
+    50% {
+        left: calc(100% - 110px);
+        transform: scaleX(-1);
+    }
+
+    98% {
+        left: 0;
+        transform: scaleX(-1);
+    }
+
+    100% {
+        left: 0;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes puppyWag {
+    from {
+        transform: rotate(-15deg);
+    }
+
+    to {
+        transform: rotate(25deg);
+    }
+}
+
+@keyframes puppyStep {
+    from {
+        transform: rotate(-20deg);
+    }
+
+    to {
+        transform: rotate(20deg);
+    }
+}
+
+@keyframes puppyBounce {
+    to {
+        transform: translateY(-3px);
+    }
+}
+
+/* Speech bubble */
+
+#puppy-message {
+    position: fixed;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fffdf7;
+    color: #14212d;
+    border: 1px solid #c5b49a;
+    border-radius: 16px;
+    padding: 12px 18px;
+    max-width: 280px;
+    width: max-content;
+    font-size: 13px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    z-index: 901;
+    pointer-events: none;
+}
+
+/* Hide puppy button */
+
+#puppy-toggle {
+    position: fixed;
+    bottom: 110px;
+    right: 15px;
+    background: #f4efe5;
+    color: #14212d;
+    border: 1px solid #c5b49a;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    z-index: 902;
+}
+
+@media (max-width: 600px) {
+    #portfolio-puppy {
+        width: 75px;
+    }
+
+    #puppy-button svg {
+        width: 75px;
+        height: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #portfolio-puppy,
+    .puppy-tail,
+    .puppy-leg,
+    .puppy-body {
+        animation: none !important;
+    }
+}
+
+@media print {
+    #portfolio-puppy,
+    #puppy-message,
+    #puppy-toggle {
+        display: none !important;
+    }
+}
+
+/* ============================
+   CURSOR FOLLOWING PUPPY
+============================ */
+
+#portfolio-puppy {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: auto;
+
+    width: 100px;
+    height: 85px;
+
+    animation: none !important;
+    transition: none;
+    will-change: transform;
+
+    z-index: 900;
+    pointer-events: none;
+}
+
+#puppy-button {
+    pointer-events: auto;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+
+#puppy-button:hover {
+    background: transparent;
+    transform: none;
+}
+
+/* Stop walking when idle */
+
+.puppy-leg,
+.puppy-body {
+    animation: none;
+}
+
+/* Run when following the cursor */
+
+#portfolio-puppy.running .puppy-leg {
+    animation: puppyStep 0.18s
+        ease-in-out infinite alternate;
+}
+
+#portfolio-puppy.running .puppy-leg.alternate {
+    animation-direction: alternate-reverse;
+}
+
+#portfolio-puppy.running .puppy-body {
+    animation: puppyBounce 0.18s
+        ease-in-out infinite alternate;
+}
+
+/* Happy tail */
+
+.puppy-tail {
+    animation: puppyWag 0.25s
+        ease-in-out infinite alternate;
+}
+
+/* Little paw prints */
+
+.puppy-pawprint {
+    position: fixed;
+    font-size: 16px;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 899;
+
+    animation: pawFade 2s forwards;
+}
+
+@keyframes pawFade {
+    from {
+        opacity: 0.25;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* Speech bubble follows the puppy */
+
+#puppy-message {
+    top: 0;
+    left: 0;
+    bottom: auto;
+    transform: none;
+    max-width: min(250px, 90vw);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .puppy-leg,
+    .puppy-body,
+    .puppy-tail {
+        animation: none !important;
+    }
+}
+
+@media print {
+    .puppy-pawprint {
+        display: none;
+    }
+}
