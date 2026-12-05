@@ -18,6 +18,7 @@ document.querySelectorAll('[data-filter]').forEach(button => {
 
         document.querySelectorAll('[data-filter]').forEach(b => {
             b.setAttribute('aria-pressed', String(b === button));
+            b.classList.toggle('active', b === button);
         });
 
         document.querySelectorAll('[data-category]').forEach(card => {
@@ -95,7 +96,7 @@ document.querySelectorAll('[data-image]').forEach(el => {
     // Show the puppy only on the homepage
     const page = window.location.pathname.split('/').pop();
 
-    if (page !== '' && page !== 'index.html') {
+    if (!document.querySelector('.single-page-main') && page !== '' && page !== 'index.html') {
         return;
     }
 
@@ -558,4 +559,24 @@ document.querySelectorAll('[data-image]').forEach(el => {
 
     requestAnimationFrame(animatePuppy);
 
+})();
+
+// Keep sticky navigation aligned with the visible section.
+(() => {
+ const header = document.querySelector('.single-page-header');
+ if (!header) return;
+ const links = [...header.querySelectorAll('#nav a')];
+ const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+ function syncNavigation() {
+   const offset = header.getBoundingClientRect().height + 20;
+   document.documentElement.style.setProperty('--portfolio-nav-offset', `${offset}px`);
+   let active = 0;
+   sections.forEach((section, i) => { if (section && section.getBoundingClientRect().top <= offset + 15) active = i; });
+   if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = links.length - 1;
+   links.forEach((link,i) => i === active ? link.setAttribute('aria-current','location') : link.removeAttribute('aria-current'));
+ }
+ window.addEventListener('scroll', syncNavigation, {passive:true});
+ window.addEventListener('resize', syncNavigation);
+ if ('ResizeObserver' in window) new ResizeObserver(syncNavigation).observe(header);
+ syncNavigation();
 })();
