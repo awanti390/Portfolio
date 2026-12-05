@@ -11,7 +11,8 @@ app = Flask(__name__, static_folder="assets", static_url_path="/assets")
 
 CORS(app, resources={
     r"/submit-contact": {
-        "origins": ["https://awanti390.github.io"]
+        "origins": ["https://awanti390.github.io"],
+        "methods": ["POST", "OPTIONS"]
     }
 })
 
