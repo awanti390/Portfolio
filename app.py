@@ -1,4 +1,4 @@
-
+from flask_cors import CORS
 from flask import Flask, request, jsonify, send_from_directory
 import mysql.connector
 from dotenv import load_dotenv
@@ -12,6 +12,24 @@ app = Flask(
     static_folder="assets",
     static_url_path="/assets"
 )
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+import mysql.connector
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+app = Flask(__name__, static_folder="assets", static_url_path="/assets")
+
+# Allow GitHub Pages to communicate with Railway
+CORS(app, resources={
+    r"/submit-contact": {
+        "origins": ["https://awanti390.github.io"]
+    }
+})
+
+# Your existing database connection code continues here
 
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
 
