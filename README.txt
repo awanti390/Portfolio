@@ -1,0 +1,1 @@
+Open index.html directly or with VS Code Live Server. All HTML pages share assets/style.css and assets/main.js. Add profile.png and crime.png, chocolate.png, attrition.png, solar.png, forest.png, heart.png to assets; placeholders remain until supplied. Resume is printable; contact opens your email application. Review content and links before publishing.
