@@ -488,7 +488,7 @@
                     Have an opportunity or want to connect?
                     Leave your details below.
                 </p>
-<form action="https://portfolio-production-xxxxx.up.railway.app/submit-contact" class="contact-form" id="contactForm" method="POST">
+<form action="https://portfolio-production-9c815a8e.up.railway.app/submit-contact" class="contact-form" id="contactForm" method="POST">
 <!-- Name -->
 <label for="name">
                         Full Name
@@ -579,7 +579,7 @@
                     // Send data to Flask backend
 
                     const response = await fetch(
-                        "/submit-contact",
+                        contactForm.action,
                         {
                             method: "POST",
                             body: formData
@@ -589,7 +589,10 @@
 
                     // Read backend response
 
-                    const result = await response.json();
+                    const result = await response.json().catch(() => null);
+                    if (!result) {
+                        throw new Error(`Backend returned a non-JSON response (HTTP ${response.status})`);
+                    }
 
 
                     if (response.ok) {
