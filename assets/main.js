@@ -1,4 +1,87 @@
-const menu=document.querySelector('#menu');menu?.addEventListener('click',()=>{const open=document.querySelector('#nav').classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));document.querySelectorAll('[data-category]').forEach(card=>card.hidden=button.dataset.filter!=='All'&&card.dataset.category!==button.dataset.filter);}));document.querySelector('#print')?.addEventListener('click',()=>window.print());document.querySelector('#contact')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);location.href='mailto:dumbhareawanti00@gmail.com?subject='+encodeURIComponent('Portfolio enquiry from '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+'\n'+d.get('email'));});
 
-// Use personal images when supplied; otherwise retain the original placeholders.
-document.querySelectorAll('[data-image]').forEach(el=>{const image=new Image();image.onload=()=>{image.alt=el.dataset.alt || '';if(el.tagName==='IMG'){el.src=image.src;el.alt=image.alt;}else{el.replaceChildren(image);}};image.src=el.dataset.image;});
+// Mobile navigation
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('#nav');
+
+menu?.addEventListener('click', () => {
+    if (nav) {
+        const open = nav.classList.toggle('open');
+        menu.setAttribute('aria-expanded', String(open));
+    }
+});
+
+
+// Project filters
+document.querySelectorAll('[data-filter]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        document.querySelectorAll('[data-filter]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === button));
+        });
+
+        document.querySelectorAll('[data-category]').forEach(card => {
+
+            const categories = card.dataset.category
+                .split(',')
+                .map(category => category.trim());
+
+            card.hidden =
+                button.dataset.filter !== 'All' &&
+                !categories.includes(button.dataset.filter);
+
+        });
+
+    });
+
+});
+
+
+// Print resume
+document.querySelector('#print')?.addEventListener('click', () => {
+    window.print();
+});
+
+
+// Load project cover images
+document.querySelectorAll('[data-image]').forEach(el => {
+
+    const imagePath = el.dataset.image
+        .trim()
+        .replace(/\\/g, '/');
+
+    const image = new Image();
+
+    image.alt = el.dataset.alt || 'Project dashboard';
+
+    image.onload = () => {
+
+        if (el.tagName === 'IMG') {
+
+            el.src = image.src;
+            el.alt = image.alt;
+
+        } else {
+
+            image.style.width = '100%';
+            image.style.height = '100%';
+            image.style.objectFit = 'contain';
+            image.style.display = 'block';
+
+            el.replaceChildren(image);
+
+        }
+
+        console.log('Image loaded:', image.src);
+
+    };
+
+    image.onerror = () => {
+
+        console.error('Failed to load image:', image.src);
+
+    };
+
+    image.src = new URL(imagePath, document.baseURI).href;
+
+});
