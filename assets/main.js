@@ -580,3 +580,30 @@ document.querySelectorAll('[data-image]').forEach(el => {
  if ('ResizeObserver' in window) new ResizeObserver(syncNavigation).observe(header);
  syncNavigation();
 })();
+
+// Step 1: Homepage typing animation
+(() => {
+    const target = document.getElementById('heroTyped');
+    if (!target) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const phrases = ['Data Analyst', 'Business Analyst', 'Turning Data into Insights', 'Building Data-Driven Solutions'];
+    let index = 0, length = phrases[0].length, deleting = true, timer;
+    function tick() {
+        if (motion.matches) { target.textContent = phrases[0]; return; }
+        const phrase = phrases[index];
+        length += deleting ? -1 : 1;
+        target.textContent = phrase.slice(0, length);
+        let delay = deleting ? 45 : 80;
+        if (!deleting && length === phrase.length) { deleting = true; delay = 1800; }
+        else if (deleting && length === 0) { deleting = false; index = (index + 1) % phrases.length; delay = 300; }
+        timer = setTimeout(tick, delay);
+    }
+    function reset() {
+        clearTimeout(timer);
+        index = 0; length = phrases[0].length; deleting = true;
+        target.textContent = phrases[0];
+        if (!motion.matches) timer = setTimeout(tick, 1800);
+    }
+    motion.addEventListener('change', reset);
+    reset();
+})();
