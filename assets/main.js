@@ -607,3 +607,48 @@ document.querySelectorAll('[data-image]').forEach(el => {
     motion.addEventListener('change', reset);
     reset();
 })();
+// ============================
+// INTERACTIVE TECHNICAL TOOLKIT
+// ============================
+
+(() => {
+
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    const description = document.getElementById(
+        'skill-description'
+    );
+
+    if (!skillCards.length || !description) return;
+
+    function showSkill(card) {
+
+        skillCards.forEach(item => {
+            item.classList.remove('active');
+        });
+
+        card.classList.add('active');
+
+        const skillName = card.querySelector('span').textContent;
+
+        description.textContent =
+            skillName + ' — ' + card.dataset.description;
+    }
+
+    skillCards.forEach(card => {
+
+        card.addEventListener('mouseenter', () => {
+            showSkill(card);
+        });
+
+        card.addEventListener('click', () => {
+            showSkill(card);
+        });
+
+        card.addEventListener('focus', () => {
+            showSkill(card);
+        });
+
+    });
+
+})();

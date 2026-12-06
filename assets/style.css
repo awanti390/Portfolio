@@ -917,3 +917,111 @@ html {scroll-behavior:smooth;}
 @keyframes heroEntrance {from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
 @media(max-width:750px){#home .hero-typing{min-height:2.6em;}#home .hero-actions a{padding:11px 14px;}#home .editorial-portrait{height:clamp(220px,75vw,350px);}}
 @media(prefers-reduced-motion:reduce){#home .hero-copy,#home .hero-cursor,#home .hero-availability span{animation:none;}#home .hero-cursor{display:none;}#home .hero-actions a{transition:none;}}
+/* ============================
+   INTERACTIVE TECHNICAL TOOLKIT
+   ============================ */
+
+.technical-toolkit h2 {
+    margin-top: 0;
+}
+
+.toolkit-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: #f5f1e8;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 4px;
+
+    color: var(--ink);
+    cursor: pointer;
+    font-family: inherit;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.skill-card img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.skill-card span {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.skill-card:hover,
+.skill-card:focus-visible,
+.skill-card.active {
+    transform: translateY(-5px);
+    border-color: var(--ink);
+    box-shadow: 0 6px 15px rgba(19, 30, 42, 0.12);
+}
+
+.skill-description {
+    margin-top: 18px;
+    padding: 16px;
+    background: var(--ink);
+    color: #f5f1e8;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 110px;
+}
+
+.additional-skills {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 1100px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-card {
+        transition: none;
+    }
+
+    .skill-card:hover,
+    .skill-card:focus-visible,
+    .skill-card.active {
+        transform: none;
+    }
+}
