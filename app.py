@@ -4,6 +4,7 @@ import mysql.connector
 from dotenv import load_dotenv
 import os
 import re
+import requests
 
 load_dotenv()
 
@@ -63,6 +64,42 @@ def portfolio_pages(page):
     )
 
 
+# Send contact notification through Brevo
+def send_contact_email(name, email, subject, message):
+    api_key = os.getenv("BREVO_API_KEY")
+    sender = os.getenv("SENDER_EMAIL")
+    receiver = os.getenv("RECEIVER_EMAIL")
+
+    if not all((api_key, sender, receiver)):
+        app.logger.error("Brevo email configuration is missing")
+        return
+
+    payload = {
+        "sender": {"name": "Awanti Portfolio", "email": sender},
+        "to": [{"email": receiver}],
+        "replyTo": {"email": email},
+        "subject": "New Portfolio Enquiry",
+        "textContent": (
+            f"Name: {name}\nEmail: {email}\n"
+            f"Subject: {subject or 'No subject'}\n\nMessage:\n{message}"
+        )
+    }
+
+    try:
+        response = requests.post(
+            "https://api.brevo.com/v3/smtp/email",
+            headers={"api-key": api_key, "Content-Type": "application/json"},
+            json=payload,
+            timeout=(3, 8)
+        )
+        if 200 <= response.status_code < 300:
+            app.logger.info("Brevo accepted contact email")
+        else:
+            app.logger.error("Brevo email failed: HTTP %s", response.status_code)
+    except requests.RequestException:
+        app.logger.exception("Brevo email request failed")
+
+
 # Contact form API
 @app.route("/submit-contact", methods=["POST"])
 def submit_contact():
@@ -115,6 +152,9 @@ def submit_contact():
 
         cursor.execute(query, values)
         conn.commit()
+
+        # Notify Gmail only after the database insert succeeds.
+        send_contact_email(name, email, subject, message)
 
         return jsonify({
             "message": "Thank you! Your message has been submitted successfully."
