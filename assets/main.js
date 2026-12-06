@@ -652,3 +652,97 @@ document.querySelectorAll('[data-image]').forEach(el => {
     });
 
 })();
+// ============================
+// SCROLL REVEAL ANIMATIONS
+// ============================
+
+(() => {
+
+    if (!document.querySelector('.single-page-main')) {
+        return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+        return;
+    }
+
+    if (window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches) {
+        return;
+    }
+
+    const elements = document.querySelectorAll(`
+        #about > .eyebrow,
+        #about > .section-headline,
+        #about .detail > section,
+        .technical-toolkit,
+        .process .section-line,
+        .process-grid > div,
+        #projects > .projects-heading,
+        #projects > .projects-subtitle,
+        .portfolio-project,
+        #experience > .eyebrow,
+        #experience > .section-headline,
+        #experience .job,
+        .editorial-cta,
+        #contact > .eyebrow,
+        #contact > .section-headline,
+        #contact > .intro,
+        #contact .detail > section,
+        #contact .detail > aside
+    `);
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        'revealed'
+                    );
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.05
+        }
+    );
+
+    elements.forEach(element => {
+
+        element.classList.add('scroll-reveal');
+
+        observer.observe(element);
+
+    });
+
+    // Sequential animation for grouped elements
+
+    const groups = document.querySelectorAll(`
+        .process-grid,
+        .projects-grid
+    `);
+
+    groups.forEach(group => {
+
+        Array.from(group.children).forEach(
+            (child, index) => {
+
+                child.style.setProperty(
+                    '--reveal-delay',
+                    `${Math.min(index * 120, 360)}ms`
+                );
+
+            }
+        );
+
+    });
+
+})();

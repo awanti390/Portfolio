@@ -1025,3 +1025,54 @@ html {scroll-behavior:smooth;}
         transform: none;
     }
 }
+/* ============================
+   SCROLL REVEAL ANIMATIONS
+   ============================ */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Keep keyboard-focused content visible */
+
+.scroll-reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0ms;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
+
+/* Keep content visible when printing */
+
+@media print {
+
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
