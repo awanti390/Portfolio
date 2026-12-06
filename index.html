@@ -6,6 +6,9 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Awanti Dumbhare — Data Analyst portfolio" name="description"/>
 <title>Awanti Dumbhare | Data Analyst Portfolio</title>
+<script>
+try { if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (_) {}
+</script>
 <link href="assets/style.css" rel="stylesheet"/>
 <script defer="" src="assets/main.js">
 </script>
@@ -38,6 +41,7 @@
 <a class="header-contact" href="#contact">
     Let's talk ↗
    </a>
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden>☾</button>
 </header>
 <main class="single-page-main">
 <section class="editorial-hero" id="home">

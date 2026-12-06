@@ -1076,3 +1076,31 @@ html {scroll-behavior:smooth;}
     }
 
 }
+
+/* Step 6: Theme switch */
+.theme-toggle { display:grid; place-items:center; flex:none; width:36px; height:36px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--ink); cursor:pointer; font-size:21px; line-height:1; }
+.theme-toggle:hover { border-color:var(--ink); }
+@media(max-width:900px){.single-page-header .theme-toggle{position:absolute;right:12px;top:9px;width:30px;height:30px;font-size:18px;} .single-page-header .brand{max-width:calc(100% - 70px);text-align:center;}}
+@media screen {
+html[data-theme="dark"] { --paper:#131e2a; --ink:#f1e9db; --green:#e1c9a4; --line:#526170; --muted:#c0c9d0; color-scheme:dark; }
+html[data-theme="dark"] header {background:var(--paper);}
+html[data-theme="dark"] :is(.detail aside,.project,.portfolio-project,.experience-grid article,.skill-card,.callout,.metrics) {background:#223344;color:var(--ink);border-color:var(--line);}
+html[data-theme="dark"] :is(.projects-subtitle,.project-content p,.dashboard-item p,.case-section p,#home .hero-typing) {color:var(--muted);}
+html[data-theme="dark"] :is(.project-link,.dashboard-gallery h2,.dashboard-item h3,.case-section h2,.back-link,.portfolio-brand,.portfolio-nav a,.talk-link,.portfolio-footer a,.filter-btn) {color:var(--ink);border-color:var(--line);}
+html[data-theme="dark"] :is(.btn,.filters button[aria-pressed=true],.filter-btn.active,.filter-btn:hover,.single-page-main .filter-btn[aria-pressed=true],.project-button,.expertise b) {background:#e1c9a4;color:#131e2a;border-color:#e1c9a4;}
+html[data-theme="dark"] .editorial-cta {background:#223344;color:var(--ink);border:1px solid var(--line);}
+html[data-theme="dark"] .skill-description {background:#131e2a;color:var(--ink);border:1px solid var(--line);}
+html[data-theme="dark"] :is(input,textarea) {background:#192735;color:var(--ink);border-color:var(--line);}
+html[data-theme="dark"] :is(input,textarea)::placeholder {color:#aab8c5;}
+html[data-theme="dark"] .contact-form :is(input,textarea):focus {border-color:#e1c9a4;}
+html[data-theme="dark"] #home .hero-actions .outline:hover {background:#344658;}
+html[data-theme="dark"] #home .hero-cursor {color:#e1c9a4;}
+html[data-theme="dark"] #home .hero-availability span {background:#78cf95;}
+html[data-theme="dark"] .project-image {background:#344658;}
+html[data-theme="dark"] .skill-card img {background:#f5f1e8;border-radius:5px;padding:3px;}
+html[data-theme="dark"] :is(#puppy-toggle,#puppy-message) {background:#223344;color:var(--ink);border-color:var(--line);}
+html[data-theme="dark"] #formStatus[style*="green"] {color:#86df9e!important;}
+html[data-theme="dark"] #formStatus[style*="red"] {color:#ffaaa5!important;}
+html[data-theme="dark"] #menu {color:var(--ink);}
+}
+@media print {.theme-toggle{display:none!important;}}

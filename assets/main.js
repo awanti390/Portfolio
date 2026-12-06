@@ -746,3 +746,37 @@ document.querySelectorAll('[data-image]').forEach(el => {
     });
 
 })();
+
+// Step 6: Persist theme across portfolio pages.
+(() => {
+    const root = document.documentElement;
+    let dark = root.dataset.theme === 'dark';
+    try { dark = localStorage.getItem('portfolio-theme') === 'dark'; } catch (_) {}
+    let toggle = document.getElementById('theme-toggle');
+    if (!toggle) {
+        const header = document.querySelector('header');
+        if (header) {
+            toggle = document.createElement('button');
+            toggle.id = 'theme-toggle';
+            toggle.className = 'theme-toggle';
+            toggle.type = 'button';
+            header.appendChild(toggle);
+        }
+    }
+    function applyTheme() {
+        root.dataset.theme = dark ? 'dark' : 'light';
+        if (!toggle) return;
+        toggle.textContent = dark ? '☀' : '☾';
+        const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.hidden = false;
+    }
+    applyTheme();
+    toggle?.addEventListener('click', () => {
+        dark = !dark;
+        applyTheme();
+        try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light'); } catch (_) {}
+    });
+})();
