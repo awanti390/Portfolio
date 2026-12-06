@@ -1104,3 +1104,155 @@ html[data-theme="dark"] #formStatus[style*="red"] {color:#ffaaa5!important;}
 html[data-theme="dark"] #menu {color:var(--ink);}
 }
 @media print {.theme-toggle{display:none!important;}}
+
+/* ============================
+   PROFESSIONAL CAREER TIMELINE
+   ============================ */
+
+.career-timeline {
+    position: relative;
+    margin: 40px 0;
+    padding-left: 35px;
+    border-left: 2px solid var(--line);
+}
+
+.career-timeline .job {
+    position: relative;
+    padding: 28px;
+    margin-bottom: 30px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.4s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Timeline circles */
+
+.career-timeline .job::before {
+    content: "";
+    position: absolute;
+    top: 32px;
+    left: -44px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink);
+}
+
+/* Connecting line */
+
+.career-timeline .job::after {
+    content: "";
+    position: absolute;
+    top: 41px;
+    left: -35px;
+    width: 34px;
+    height: 1px;
+    background: var(--line);
+}
+
+/* Company and designation */
+
+.career-timeline .job h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.career-timeline .job h3 {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.career-timeline .job ul {
+    padding-left: 20px;
+    line-height: 1.9;
+}
+
+.career-timeline .job li {
+    margin-bottom: 8px;
+}
+
+/* Hover effect */
+
+.career-timeline .job.revealed:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Technology tags */
+
+.experience-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+}
+
+.experience-tags span {
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.experience-tags span:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 750px) {
+
+    .career-timeline {
+        padding-left: 22px;
+    }
+
+    .career-timeline .job {
+        padding: 20px;
+    }
+
+    .career-timeline .job::before {
+        left: -31px;
+    }
+
+    .career-timeline .job::after {
+        left: -22px;
+        width: 21px;
+    }
+
+    .career-timeline .job h2 {
+        font-size: 24px;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .career-timeline .job,
+    .experience-tags span {
+        transition: none;
+    }
+
+    .career-timeline .job.revealed:hover {
+        transform: none;
+    }
+
+}
